@@ -1,0 +1,28 @@
+--- a/browser/components/protections/ContentBlockingPrefs.sys.mjs	2026-11-27 17:56:42.921551935 -0800
++++ b/browser/components/protections/ContentBlockingPrefs.sys.mjs	2026-11-27 18:00:42.785208344 -0800
+@@ -518,6 +518,25 @@
+ 
+   init() {
+     this.setPrefExpectationsAndUpdate();
++    // Gaian: a profile that has never had a protection level gets the level
++    // Gaian ships as its default ("strict") applied, exactly as if the person
++    // had picked it in Settings. Firefox treats its built-in defaults as
++    // "standard" and doesn't store a value equal to the default, so the level
++    // can't be set through defaults alone; its settings are applied here.
++    if (
++      !Services.prefs.prefHasUserValue(this.PREF_CB_CATEGORY) &&
++      !Services.prefs.getBoolPref("browser.contentblocking.gaian.applied", false)
++    ) {
++      let shipped = Services.prefs
++        .getDefaultBranch("")
++        .getStringPref(this.PREF_CB_CATEGORY, "standard");
++      if (shipped == "strict") {
++        this.switchingCategory = true;
++        this.setPrefsToCategory("strict", null, false);
++        this.switchingCategory = false;
++      }
++      Services.prefs.setBoolPref("browser.contentblocking.gaian.applied", true);
++    }
+     this.matchCBCategory();
+ 
+     for (let prefix of PREF_PREFIXES_TO_OBSERVE) {

@@ -1,0 +1,19 @@
+/* "Bring your things from Firefox" (import.html) */
+body.import-page { display: block; }
+.import-main { width: min(46rem, 92vw); margin: 0 auto; padding: 3rem 0 5rem; }
+.import-home img { display: block; margin: 0 auto 0.6rem; }
+.import-main h1 { text-align: center; font-size: clamp(2rem, 4vw, 2.6rem); margin: 0 0 0.6rem; }
+.import-lead { text-align: center; color: var(--muted); margin: 0 auto 2rem; max-width: 60ch; }
+.import-card { border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem 1.3rem; margin-bottom: 1rem; background: rgba(11, 18, 32, 0.7); }
+.import-card h2 { font-size: 1.4rem; margin: 0 0 0.2rem; }
+.import-card .has { color: var(--muted); margin: 0 0 0.9rem; }
+.import-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin-top: 0.6rem; }
+.import-row button { font-size: 0.85rem; padding: 0.5rem 1.1rem; }
+.import-row .said { color: var(--text); }
+.import-row .said.bad { color: var(--minority); }
+.import-how { margin-top: 2.2rem; }
+.import-how h2 { font-size: 1.4rem; }
+.import-how p { color: var(--muted); max-width: 70ch; }
+.import-how strong { color: var(--text); }
+.import-others { margin-top: 1.6rem; color: var(--muted); }
+.import-others button { font-size: 0.8rem; padding: 0.4rem 1rem; margin-left: 0.4rem; }

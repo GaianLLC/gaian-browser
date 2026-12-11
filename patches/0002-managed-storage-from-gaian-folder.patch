@@ -1,0 +1,27 @@
+--- a/toolkit/components/extensions/NativeManifests.sys.mjs	2026-11-27 17:23:42.412414748 -0800
++++ b/toolkit/components/extensions/NativeManifests.sys.mjs	2026-11-27 17:24:08.117158263 -0800
+@@ -38,8 +38,22 @@
+           Services.dirsvc.get("XREUserNativeManifests", Ci.nsIFile).path,
+           Services.dirsvc.get("XRESysNativeManifests", Ci.nsIFile).path,
+         ];
+-        this._lookup = (type, name, context) =>
+-          this._tryPaths(type, name, dirs, context);
++        this._lookup = (type, name, context) => {
++          let searchDirs = dirs;
++          // Gaian: settings Gaian ships for its built-in add-ons ("managed
++          // storage") live in Gaian's own program folder (distribution/),
++          // checked first, so Gaian never writes into ~/.mozilla, which other
++          // Mozilla browsers on the same computer share.
++          if (type == "storage") {
++            try {
++              searchDirs = [
++                Services.dirsvc.get("XREAppDist", Ci.nsIFile).path,
++                ...dirs,
++              ];
++            } catch (e) {}
++          }
++          return this._tryPaths(type, name, searchDirs, context);
++        };
+       } else {
+         throw new Error(
+           `Native manifests are not supported on ${AppConstants.platform}`

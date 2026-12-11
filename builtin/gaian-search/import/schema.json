@@ -1,0 +1,13 @@
+[
+  {
+    "namespace": "gaianImport",
+    "description": "Bring bookmarks and saved passwords from Firefox on this computer into Gaian. Only Gaian Search, built into Gaian, may use it.",
+    "functions": [
+      { "name": "find", "type": "function", "async": true, "parameters": [] },
+      { "name": "bookmarks", "type": "function", "async": true, "parameters": [{ "name": "profile", "type": "string" }] },
+      { "name": "passwords", "type": "function", "async": true, "parameters": [{ "name": "profile", "type": "string" }] },
+      { "name": "restart", "type": "function", "async": true, "parameters": [] },
+      { "name": "others", "type": "function", "async": true, "parameters": [] }
+    ]
+  }
+]

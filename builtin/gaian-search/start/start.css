@@ -1,0 +1,6 @@
+/* Gaian's start and new-tab page: the few things the website's front page
+   doesn't have (the rest of its look comes from the website's own site.css). */
+.start-note { text-align: center; color: var(--muted); font-size: 0.92rem; margin: 0.1rem 0 0.4rem; }
+.start-gravity { text-align: center; margin: 0.2rem 0 0; }
+.start-gravity button { font-size: 0.8rem; padding: 0.4rem 1rem; }
+#gravity-status { text-align: center; color: var(--muted); font-size: 0.92rem; }

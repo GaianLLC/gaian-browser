@@ -1,0 +1,11 @@
+--- a/browser/extensions/moz.build	2026-11-27 18:56:21.546571233 -0800
++++ b/browser/extensions/moz.build	2026-11-27 18:56:53.846243839 -0800
+@@ -9,6 +9,8 @@
+     "pictureinpicture",
+     "search-detection",
+     "newtab",
++    # Gaian: Gaian Search, built in (copied in by Gaian's prepare.sh)
++    "gaian-search",
+ ]
+ 
+ JAR_MANIFESTS += ["jar.mn"]

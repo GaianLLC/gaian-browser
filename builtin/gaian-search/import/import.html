@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Bring your things from Firefox</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="import.css">
+</head>
+<body class="import-page">
+  <main class="import-main">
+    <a class="import-home" href="../newtab.html"><img src="../images/gaian-logo.png" alt="Gaian" width="64" height="64"></a>
+    <h1>Bring your things from Firefox</h1>
+    <p class="import-lead">Your bookmarks and saved passwords, copied from Firefox on this computer into Gaian.
+      Everything stays on this computer, and Firefox itself isn't changed.</p>
+    <div id="found" aria-live="polite"><p class="muted">Looking for Firefox…</p></div>
+    <p class="import-others">Coming from Chrome, Edge or another browser?
+      <button type="button" id="others" class="quiet">Open the importer for other browsers</button></p>
+    <section class="import-how">
+      <h2>How it works</h2>
+      <p><strong>Bookmarks are added.</strong> They go to the same places they had in Firefox (toolbar, menu, other).
+        A page Gaian already has bookmarked is skipped, so doing this twice adds nothing twice.</p>
+      <p><strong>Passwords stay locked the whole way.</strong> Firefox keeps them encrypted, with their key in a second file.
+        Gaian copies the two files as they are; no password is shown or written anywhere else.
+        Because the key comes along, this can only be done while Gaian has no saved passwords of its own.</p>
+    </section>
+  </main>
+  <script src="import.js"></script>
+</body>
+</html>

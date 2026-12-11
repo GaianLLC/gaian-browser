@@ -1,0 +1,18 @@
+[
+  {
+    "namespace": "gaianAI",
+    "description": "Gaian's built-in AI: short answers written on this computer by the browser's own engine. Only Gaian Search, built into Gaian, may use it.",
+    "functions": [
+      { "name": "status", "type": "function", "async": true, "parameters": [] },
+      { "name": "prepare", "type": "function", "async": true, "parameters": [] },
+      {
+        "name": "ask", "type": "function", "async": true,
+        "parameters": [
+          { "name": "question", "type": "string" },
+          { "name": "facts", "type": "array", "items": { "type": "string" }, "optional": true }
+        ]
+      },
+      { "name": "remove", "type": "function", "async": true, "parameters": [] }
+    ]
+  }
+]

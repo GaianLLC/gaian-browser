@@ -1,0 +1,4 @@
+# Gaian Search, built into Gaian (Firefox installs every add-on under
+# builtin-addons/ automatically, as part of the browser).
+browser.jar:
+    builtin-addons/gaian-search/ (extension/**)

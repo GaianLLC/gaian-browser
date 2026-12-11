@@ -1,0 +1,41 @@
+The "Import bookmarks…" button opens Gaian's own Firefox page
+
+The button on the bookmarks toolbar opened Firefox's importer, which cannot
+take bookmarks or passwords from Firefox itself. It now opens "Bring your
+things from Firefox" (builtin/gaian-search/import/ in the Gaian project),
+which has a button for that importer too, for people coming from Chrome,
+Edge and others.
+
+--- a/browser/base/content/navigator-toolbox.js
++++ b/browser/base/content/navigator-toolbox.js
+@@ -72,11 +72,26 @@
+           BookmarksEventHandler.onCommand(event);
+           break;
+ 
+-        case "import-button":
+-          MigrationUtils.showMigrationWizard(window, {
+-            entrypoint: MigrationUtils.MIGRATION_ENTRYPOINTS.BOOKMARKS_TOOLBAR,
+-          });
++        case "import-button": {
++          // Gaian: its own "Bring your things from Firefox" page (part of the
++          // built-in Gaian companion), which also leads on to this importer for
++          // other browsers. Without it, the importer as before.
++          let gaianSearch = WebExtensionPolicy.getByID(
++            "gaian-browser@gaianexchange.com"
++          );
++          if (gaianSearch) {
++            switchToTabHavingURI(
++              gaianSearch.getURL("import/import.html"),
++              true,
++              { triggeringPrincipal: gaianSearch.extension.principal }
++            );
++          } else {
++            MigrationUtils.showMigrationWizard(window, {
++              entrypoint: MigrationUtils.MIGRATION_ENTRYPOINTS.BOOKMARKS_TOOLBAR,
++            });
++          }
+           break;
++        }
+ 
+         case "bookmarks-menu-button":
+           BookmarkingUI.onCommand(event);

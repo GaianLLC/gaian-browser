@@ -1,0 +1,46 @@
+--- a/toolkit/components/search/SearchEngineSelector.sys.mjs
++++ b/toolkit/components/search/SearchEngineSelector.sys.mjs
+@@ -13,6 +13,7 @@
+ 
+ const lazy = XPCOMUtils.declareLazy({
+   RemoteSettings: "resource://services-settings/remote-settings.sys.mjs",
++  SharedUtils: "resource://services-settings/SharedUtils.sys.mjs",
+   SearchDeviceType:
+     "moz-src:///toolkit/components/uniffi-bindgen-gecko-js/components/generated/RustSearch.sys.mjs",
+   SearchEngineSelector:
+@@ -106,7 +107,8 @@
+     /**
+      * Records whether the listeners have been added or not.
+      */
+-    if (!this.#listenerAdded) {
++    // Gaian: don't follow remote updates of the search list (see #getConfiguration).
++    if (false && !this.#listenerAdded) {
+       this.#remoteConfig.on("sync", this.#boundOnConfigurationUpdated);
+       this.#remoteConfigOverrides.on(
+         "sync",
+@@ -328,6 +330,13 @@
+    *   could be obtained.
+    */
+   async #getConfiguration(firstTime = true) {
++    // Gaian: use only the search list shipped with Gaian (its packaged copy,
++    // with Gaian's default engine), never a copy synced from Mozilla's servers,
++    // so a remote update can't change people's search engine.
++    const { data } = await lazy.SharedUtils.loadJSONDump("main", lazy.SearchUtils.SETTINGS_KEY);
++    if (data?.length) {
++      return data;
++    }
+     let result = [];
+     let failed = false;
+     try {
+@@ -409,6 +418,11 @@
+    *   could be obtained.
+    */
+   async #getConfigurationOverrides() {
++    // Gaian: no remote overrides of the shipped search list.
++    const gaianNoOverrides = true;
++    if (gaianNoOverrides) {
++      return [];
++    }
+     let result = [];
+     try {
+       result = await this.#remoteConfigOverrides.get();

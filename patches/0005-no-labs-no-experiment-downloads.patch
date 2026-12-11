@@ -1,0 +1,14 @@
+--- a/toolkit/components/nimbus/ExperimentAPI.sys.mjs
++++ b/toolkit/components/nimbus/ExperimentAPI.sys.mjs
+@@ -505,7 +505,10 @@
+   }
+ 
+   get labsEnabled() {
+-    return Services.policies.isAllowed("FirefoxLabs");
++    // Gaian: no Firefox Labs. Without this, Labs counts as on whenever there's no
++    // policy file, which keeps Mozilla's experiment list downloading even with
++    // studies and rollouts off.
++    return false;
+   }
+ 
+   get rolloutsEnabled() {

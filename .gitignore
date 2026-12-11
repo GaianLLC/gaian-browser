@@ -1,0 +1,22 @@
+# Gaian browser: only Gaian's own sources are kept in git and published.
+# Never in git: build output, Mozilla's source, downloads, models, logs,
+# private notes, and above all any private key.
+/build/
+/src/
+/models/
+/logs/
+/release/
+/backups/
+/trials/
+/screenshots/
+/not-ready/
+/addons/*.xpi
+/NOTES.md
+/COMPETE.md
+__pycache__/
+*.pyc
+nssdb/
+*.db
+*.p12
+*.key
+*.pem

@@ -1,0 +1,22 @@
+{
+  "name": "uBlock0@raymondhill.net",
+  "description": "Gaian: uBlock Origin's lists, with the malware and phishing lists on",
+  "type": "storage",
+  "data": {
+    "toOverwrite": {
+      "filterLists": [
+        "user-filters",
+        "ublock-filters",
+        "ublock-badware",
+        "ublock-privacy",
+        "ublock-unbreak",
+        "ublock-quick-fixes",
+        "easylist",
+        "easyprivacy",
+        "urlhaus-1",
+        "plowe-0",
+        "curben-phishing"
+      ]
+    }
+  }
+}

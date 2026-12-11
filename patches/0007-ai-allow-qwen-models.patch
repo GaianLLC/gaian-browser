@@ -1,0 +1,26 @@
+Gaian's built-in AI: allow its model's official source
+
+The on-device engine checks every model address against a list kept by
+Mozilla. Gaian's AI model comes from Qwen's official page on Hugging Face,
+so that one publisher's folder is added to the allowed addresses.
+
+--- a/toolkit/components/ml/actors/MLEngineParent.sys.mjs
++++ b/toolkit/components/ml/actors/MLEngineParent.sys.mjs
+@@ -686,9 +686,16 @@
+    * @returns {Promise<RecordsML["ml-model-allow-deny-list"][]>}
+    */
+   static async getAllowDenyList() {
+-    return /** @type {Promise<RecordsML["ml-model-allow-deny-list"][]>} */ (
++    const list = await /** @type {Promise<RecordsML["ml-model-allow-deny-list"][]>} */ (
+       MLEngineParent.#getRemoteClient(RS_ALLOW_DENY_COLLECTION).get()
+     );
++    // Gaian: its built-in AI takes its model from Qwen's official page on
++    // Hugging Face. Only that publisher's folder is added; Mozilla's list
++    // (including anything it denies) still applies.
++    return [
++      ...list,
++      { filter: "ALLOW", urlPrefix: "https://huggingface.co/Qwen/" },
++    ];
+   }
+ 
+   /**

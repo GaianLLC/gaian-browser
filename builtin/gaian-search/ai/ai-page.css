@@ -1,0 +1,14 @@
+/* Gaian's built-in AI: the answer box on Gaian Search's page (ai-page.js) */
+.gaian-ai-answer { margin: 0.4rem 0 1.6rem; padding: 0.9rem 1.1rem; max-width: 78ch; border: 1px solid rgba(255,255,255,0.16);
+  border-left: 3px solid var(--minority, #E8B54A); border-radius: 6px; background: rgba(255,255,255,0.03); }
+.gaian-ai-answer p { margin: 0; }
+.gaian-ai-answer .ai-from { font-size: 0.85rem; color: var(--muted, #9FB0C3); margin-bottom: 0.35rem; }
+.gaian-ai-answer .ai-from strong { color: var(--text, #E6ECF2); font-weight: 600; }
+.gaian-ai-answer .ai-text { font-size: 1.05rem; line-height: 1.55; color: var(--text, #E6ECF2); }
+.gaian-ai-answer .ai-line { color: var(--muted, #9FB0C3); }
+.gaian-ai-answer .ai-note { margin-top: 0.5rem; font-size: 0.85rem; color: var(--muted, #9FB0C3); }
+.gaian-ai-answer .ai-actions { margin-top: 0.7rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; align-items: center; }
+.gaian-ai-answer button.ai-yes { font-size: 0.8rem; padding: 0.45rem 1rem; }
+.gaian-ai-answer button.ai-link { background: none; border: 0; padding: 0; color: var(--teal, #21B4A6); font: inherit; font-size: 0.85rem;
+  text-transform: none; letter-spacing: 0; text-decoration: underline; cursor: pointer; border-radius: 0; }
+.gaian-ai-answer button.ai-link:hover { color: var(--text, #E6ECF2); background: none; }
