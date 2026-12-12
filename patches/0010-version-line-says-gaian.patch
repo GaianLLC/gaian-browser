@@ -1,0 +1,30 @@
+"gaian --version" says "Gaian 153.9.0esr", not "Mozilla Gaian"
+
+The maker name inside the program stays "Mozilla" because Firefox builds the
+profile folder's name from it (~/.config/mozilla/gaian); changing it would
+move everyone's profile. It showed in one place people see: the version line.
+
+--- a/toolkit/xre/nsAppRunner.cpp
++++ b/toolkit/xre/nsAppRunner.cpp
+@@ -2245,9 +2245,7 @@
+ }
+ 
+ static inline void DumpVersion() {
+-  if (gAppData->vendor && *gAppData->vendor) {
+-    printf("%s ", (const char*)gAppData->vendor);
+-  }
++  // Gaian: the maker name ("Mozilla", kept for the profile folder) isn't shown
+   printf("%s ", (const char*)gAppData->name);
+ 
+   // Use the displayed version
+@@ -2262,9 +2260,7 @@
+ }
+ 
+ static inline void DumpFullVersion() {
+-  if (gAppData->vendor && *gAppData->vendor) {
+-    printf("%s ", (const char*)gAppData->vendor);
+-  }
++  // Gaian: the maker name isn't shown (see DumpVersion)
+   printf("%s ", (const char*)gAppData->name);
+ 
+   // Use the displayed version

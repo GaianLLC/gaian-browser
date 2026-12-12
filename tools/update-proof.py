@@ -21,7 +21,7 @@ HERE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path.home() / "Projects/owned-business-addon/tools"))
 import firefox_check as fc  # noqa: E402
 
-OBJ = HERE / "build/obj-gaian"
+OBJ = Path(os.environ.get("GAIAN_OBJ") or HERE / "build/obj-gaian-updater")
 NEW_APP = HERE / "release/app/gaian"
 SITE = HERE / "release/site/gaian-browser"
 PATH_IN_SITE = "update/Linux_x86_64-gcc3/esr"
@@ -130,6 +130,11 @@ CHECK = """(() => { const { AppUpdater } = ChromeUtils.importESModule("resource:
   u.check(); return true; })()"""
 
 
+def gaianmira(app):
+    """The newer package's built-in companion (start page, inside browser/omni.ja) has the renamed words."""
+    return b"Gaianmira" in (app / "browser/omni.ja").read_bytes()
+
+
 def one_try(old, site, label, expect_new, new_build):
     work = Path(tempfile.mkdtemp(prefix="gaian-update-proof-"))
     try:
@@ -140,12 +145,15 @@ def one_try(old, site, label, expect_new, new_build):
             "AppUpdateURL": f"http://127.0.0.1:{PORT}/{PATH_IN_SITE}/update.xml"}}))
         profile = work / "profile"
         profile.mkdir()
-        (profile / "user.js").write_text('user_pref("browser.shell.checkDefaultBrowser", false);\nuser_pref("app.update.log", true);\n')
+        (profile / "user.js").write_text('user_pref("browser.shell.checkDefaultBrowser", false);\nuser_pref("app.update.log", true);\n'
+            # driving the browser from a script makes Firefox switch updates off ("recommended" test settings);
+            # a person's browser never has this, so the test copy turns it back on
+            'user_pref("remote.prefs.recommended", false);\nuser_pref("app.update.disabledForTesting", false);\n')
         server = serve(site)
         try:
             ev = start(app, str(profile), 9860)
-            was = ev("Services.appinfo.appBuildID")
-            print(f"  [{label}] starts as build {was}, maker {ev('Services.appinfo.vendor')!r}, profiles under {ev('Services.dirsvc.get(\"DefProfRt\", Ci.nsIFile).path')}")
+            was = ini(app, "BuildID")
+            print(f"  [{label}] starts as package build {was}, maker {ev('Services.appinfo.vendor')!r}, profiles under {ev('Services.dirsvc.get(\"DefProfRt\", Ci.nsIFile).path')}")
             ev(CHECK)
             seen, end = [], time.time() + 420
             while time.time() < end:
@@ -157,8 +165,8 @@ def one_try(old, site, label, expect_new, new_build):
             print(f"  [{label}] the updater went through: {' > '.join(seen)}")
             stop_all()
             ev = start(app, str(profile), 9861)
-            now = ev("Services.appinfo.appBuildID")
-            print(f"  [{label}] after closing and opening: build {now}")
+            now = ini(app, "BuildID")
+            print(f"  [{label}] after closing and opening: package build {now}, start page says Gaianmira: {gaianmira(app)}")
             stop_all()
             if expect_new:
                 return [] if now == new_build else [f"{label}: the older Gaian is build {now} after the update, not {new_build} (steps: {seen})"]
@@ -181,7 +189,18 @@ def main():
     print(f"  older build {old_build}; newer build {new_build}")
     if not old_build or not new_build or old_build >= new_build:
         sys.exit("The folder given isn't an older build than release/app/gaian.")
-    problems = one_try(old, SITE, "signed update", True, new_build)
+    # the real notice points at gaianexchange.com; the test serves the same signed file from this computer
+    local = Path(tempfile.mkdtemp(prefix="gaian-update-signed-"))
+    try:
+        folder = local / PATH_IN_SITE
+        folder.mkdir(parents=True)
+        mar = next((SITE / PATH_IN_SITE).glob("*.complete.mar"))
+        (folder / mar.name).symlink_to(mar.resolve())
+        xml = (SITE / PATH_IN_SITE / "update.xml").read_text()
+        (folder / "update.xml").write_text(re.sub(r'URL="[^"]*/update/', f'URL="http://127.0.0.1:{PORT}/update/', xml))
+        problems = one_try(old, local, "signed update", True, new_build)
+    finally:
+        shutil.rmtree(local, ignore_errors=True)
 
     # the same update with its signature taken off: its own checksum is right, so only the signature check can stop it
     bad = Path(tempfile.mkdtemp(prefix="gaian-update-unsigned-"))

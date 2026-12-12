@@ -1,0 +1,36 @@
+Gaian updates itself: its own address, its own keys
+
+- The updater checks https://gaianexchange.com/gaian-browser/update/ (one
+  small file per system and channel) instead of Mozilla's update service.
+- It accepts only update files signed with one of Gaian's two keys (the
+  public halves are copied in by scripts/prepare.sh), not Mozilla's.
+- (2026-12-11) Nothing else: the 2026-12-05 version also renamed the maker
+  and set MOZ_APP_PROFILE, which moved the profile folder (the 2026-12-09
+  empty-profile fault). The maker name stays, so the folder never moves;
+  patch 0010 keeps "Mozilla" out of the one line people see it in.
+
+--- a/toolkit/mozapps/update/updater/moz.build
++++ b/toolkit/mozapps/update/updater/moz.build
+@@ -65,8 +65,11 @@
+ dep2_cert.script = "gen_cert_header.py:create_header"
+ 
+ if CONFIG["MOZ_UPDATE_CHANNEL"] in ("beta", "release", "esr"):
+-    primary_cert.inputs += ["release_primary.der"]
+-    secondary_cert.inputs += ["release_secondary.der"]
++    # Gaian: its own two update keys (the public halves; scripts/prepare.sh
++    # copies them here from the project's update-key/ folder), so a Gaian
++    # browser accepts only updates signed by Gaian, not Mozilla's.
++    primary_cert.inputs += ["gaian_update_primary.der"]
++    secondary_cert.inputs += ["gaian_update_secondary.der"]
+ elif CONFIG["MOZ_UPDATE_CHANNEL"] in (
+     "nightly",
+     "aurora",
+--- a/build/application.ini.in
++++ b/build/application.ini.in
+@@ -52,5 +52,5 @@
+ 
+ #if MOZ_UPDATER
+ [AppUpdate]
+-URL=https://@MOZ_APPUPDATE_HOST@/update/6/%PRODUCT%/%VERSION%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/%OS_VERSION%/%SYSTEM_CAPABILITIES%/%DISTRIBUTION%/%DISTRIBUTION_VERSION%/update.xml
++URL=https://gaianexchange.com/gaian-browser/update/%BUILD_TARGET%/%CHANNEL%/update.xml
+ #endif

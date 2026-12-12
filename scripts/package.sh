@@ -9,8 +9,8 @@
 set -euo pipefail
 V="$1"; DIR="firefox-${V%esr}"
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
-OBJ="$HERE/build/obj-gaian"
-export MOZCONFIG="$HERE/mozconfig" MOZBUILD_STATE_PATH="$HOME/.mozbuild" PATH="$HOME/.cargo/bin:$PATH"
+OBJ="${GAIAN_OBJ:-$HERE/build/obj-gaian-updater}"   # the self-updating build (mozconfig.updater)
+export MOZCONFIG="${GAIAN_MOZCONFIG:-$HERE/mozconfig.updater}" MOZBUILD_STATE_PATH="$HOME/.mozbuild" PATH="$HOME/.cargo/bin:$PATH"
 mkdir -p "$HERE/logs" "$HERE/release"
 (cd "$HERE/build/$DIR" && ./mach --no-interactive package > "$HERE/logs/package-$(date +%Y%m%d-%H%M).log" 2>&1) \
   || { echo "Packaging failed; see the newest logs/package-*.log"; exit 1; }
@@ -23,6 +23,8 @@ G="$APP/gaian"
 # settings: the malware and phishing lists on (read by Gaian only; patch 0002)
 mkdir -p "$G/distribution/extensions" "$G/distribution/managed-storage"
 cp "$HERE/addons/uBlock0@raymondhill.net.xpi" "$G/distribution/extensions/"
+# Gaian Search, Mozilla's signed copy, installed the same way; Firefox then updates it from addons.mozilla.org
+cp "$HERE/addons/gaian-search@gaianexchange.com.xpi" "$G/distribution/extensions/"
 cp "$HERE/settings/managed-storage/"*.json "$G/distribution/managed-storage/"
 BUILDID="$(grep '^BuildID=' "$G/application.ini" | cut -d= -f2)"
 VERSION="$(grep '^Version=' "$G/application.ini" | cut -d= -f2)"

@@ -1,0 +1,23 @@
+# Gaian browser build settings (phase 0: Firefox ESR, renamed, nothing else changed)
+# The self-updating build (2026-12-11): the same as mozconfig, plus the updater
+# (patch 0009: Gaian's update address and keys), in its own build folder.
+#   GAIAN_MOZCONFIG=mozconfig.updater scripts/build.sh 153.9.0esr
+ac_add_options --enable-application=browser
+ac_add_options --enable-bootstrap
+ac_add_options --with-branding=browser/branding/gaian
+ac_add_options --with-app-name=gaian
+ac_add_options --with-app-basename=Gaian
+ac_add_options --enable-release
+ac_add_options --enable-optimize
+ac_add_options --disable-debug
+ac_add_options --disable-tests
+ac_add_options MAR_CHANNEL_ID=gaian-esr
+ac_add_options ACCEPTED_MAR_CHANNEL_IDS=gaian-esr
+ac_add_options --disable-crashreporter
+# The ESR channel: home-made builds on the "default" channel switch telemetry
+# recording on (nothing is uploaded either way, but it shouldn't record at all).
+ac_add_options --enable-update-channel=esr
+
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/../obj-gaian-updater
+# This laptop has 15 GB of memory; fewer parallel jobs keep the build from running out
+mk_add_options MOZ_PARALLEL_BUILD=8

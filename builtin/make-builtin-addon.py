@@ -23,7 +23,7 @@ ext.mkdir(parents=True)
 for name in ("jar.mn", "moz.build"):
     shutil.copy2(here / name, dest / name)
 # From the add-on project: the look (style sheet, fonts, pictures) and shared.js,
-# for its "Ask Gravity" helpers (canAskGravity, askGravity)
+# for its "Ask Gaianmira" helpers (canAskGravity, askGravity)
 for name in ("style.css", "shared.js"):
     shutil.copy2(src / name, ext / name)
 for folder in ("fonts", "images"):
@@ -41,7 +41,7 @@ m = {
     "browser_specific_settings": {"gecko": {"id": "gaian-browser@gaianexchange.com"}},
     "icons": {"48": "images/gaian-logo.png", "96": "images/gaian-logo.png"},
     "background": {"scripts": ["companion.js", "ai/ai-background.js"]},
-    # nativeMessaging: the start page's "Ask Gravity instead" (Gravity is a program on this
+    # nativeMessaging: the start page's "Ask Gaianmira instead" (Gaianmira is a program on this
     # same computer; nothing leaves it). storage: the AI's two choices (aiYes, aiOff).
     "permissions": ["storage", "nativeMessaging"],
     "host_permissions": ["https://gaianexchange.com/*"],
@@ -101,7 +101,7 @@ start = f"""<!doctype html>
     {part(r'<form id="form" class="searchbar" role="search">.*?</form>', "search bar")}
     <p class="start-note">Your words go after the “#” in the address, so Gaian's server never receives them.</p>
     <p class="start-gravity"><button type="button" id="ask-gravity" class="quiet" hidden
-      title="Opens your question in Gravity on this computer. Only what you typed goes, and you send it from Gravity.">Ask Gravity instead</button></p>
+      title="Opens your question in Gaianmira on this computer. Only what you typed goes, and you send it from Gaianmira.">Ask Gaianmira instead</button></p>
     <p id="gravity-status" aria-live="polite" hidden></p>
     <section id="welcome" class="empty">
       <p>Already hold a certification? <a href="https://gaianexchange.com/register/">List your business on Gaian Search</a>; it's free.</p>
